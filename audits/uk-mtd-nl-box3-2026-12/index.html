@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>We Formally Verified 12 Live UK MTD &amp; Dutch Box 3 Tax Calculators in Lean 4 — 7 Had Statutory Bugs</title>
+<meta name="description" content="Point-in-time formal audit (14 December 2026) of 12 live UK Making Tax Digital and Dutch Box 3 tax calculators against pure Lean 4.36.0 statutory specifications.">
+<meta property="og:title" content="We Formally Verified 12 Live UK MTD &amp; Dutch Box 3 Tax Calculators in Lean 4 — 7 Had Statutory Bugs">
+<meta property="og:description" content="7 of 12 live calculators had outright statutory calculation bugs, and 12 of 12 omitted mandatory rules. Full pure Lean 4.36.0 proofs and audit tables.">
+<meta property="og:url" content="https://naliev.com/audits/uk-mtd-nl-box3-2026-12/">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://naliev.com/audits/uk-mtd-nl-box3-2026-12/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cg fill='%23222833'%3E%3Ccircle cx='2' cy='3' r='1.3'/%3E%3Ccircle cx='4.5' cy='12' r='1.3'/%3E%3Ccircle cx='6' cy='6' r='1.3'/%3E%3C/g%3E%3Crect x='8' y='6.6' width='8' height='2.8' rx='1.4' fill='%232e4fc9'/%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Familjen Grotesk";font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/familjen-grotesk-latin.woff2) format("woff2")}
+:root{--ground:oklch(97.5% .004 240);--ink:oklch(20% .01 250);--muted:oklch(48% .01 250);--line:oklch(88% .006 250);--accent:oklch(47% .19 262);--surface:oklch(94.5% .005 240);--m:clamp(16px,5vw,80px);color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ground:oklch(17% .01 250);--ink:oklch(94% .005 240);--muted:oklch(72% .01 250);--line:oklch(32% .01 250);--accent:oklch(72% .13 262);--surface:oklch(21% .01 250)}}
+:root[data-theme=dark]{--ground:oklch(17% .01 250);--ink:oklch(94% .005 240);--muted:oklch(72% .01 250);--line:oklch(32% .01 250);--accent:oklch(72% .13 262);--surface:oklch(21% .01 250)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--ground);color:var(--ink);font:400 18px/1.55 "Familjen Grotesk","Helvetica Neue",Arial,sans-serif;font-kerning:normal}
+.w{padding-inline:var(--m);max-width:1120px;margin-inline:auto}
+nav{padding-block:28px 16px;font-size:16px;color:var(--muted)}
+header{padding-block:16px 36px;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(28px,3.6vw,42px);line-height:1.15;font-weight:600;max-width:26ch;letter-spacing:-.015em}
+.stamp{margin-top:16px;padding:12px 16px;border-left:2px solid var(--accent);background:var(--surface);font-size:16px;color:var(--muted);max-width:68ch}
+.stamp strong{color:var(--ink);font-weight:600}
+main{padding-block:36px 24px}
+section{margin-bottom:48px}
+h2{font-size:22px;font-weight:600;margin-bottom:14px;padding-top:8px}
+h3{font-size:18px;font-weight:600;margin:24px 0 8px}
+p{max-width:66ch;margin-bottom:14px}
+ul{max-width:66ch;padding-left:20px;margin-bottom:16px}
+li{margin-bottom:8px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:var(--surface);padding:1px 5px;border-radius:3px}
+a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:2px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:24px 0 32px}
+.kpi{border-top:1px solid var(--line);padding-top:14px}
+.kpi .val{font-size:32px;font-weight:600;line-height:1.15}
+.kpi .lbl{font-size:15px;color:var(--muted);margin-top:4px}
+.tbl-wrap{overflow-x:auto;margin:16px 0 20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.45;text-align:left}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+th{font-weight:600;color:var(--muted);white-space:nowrap}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bad{font-weight:600}
+.note-box{border:1px solid var(--line);padding:18px 20px;margin-top:20px;max-width:66ch}
+.note-box h3{margin-top:0}
+footer{display:flex;flex-wrap:wrap;gap:8px 36px;padding-block:36px 56px;border-top:1px solid var(--line);font-size:16px}
+footer a{padding-block:6px}
+@media (max-width:720px){body{font-size:16px}th,td{padding:8px 8px}}
+</style>
+</head>
+<body>
+<nav class="w"><a href="/">N. Aliev</a> / Audits</nav>
+<header class="w">
+<h1>We Formally Verified 12 Live UK MTD &amp; Dutch Box 3 Tax Calculators in Lean 4 — 7 Had Statutory Bugs</h1>
+<p class="stamp"><strong>Point-in-time audit snapshot: 14 December 2026.</strong> Archived research study (not a live tracker, not tax advice). Proofs, tables, and reproduction scripts are archived in <a href="https://github.com/JulyMarc/formal-finance-audits-2026/tree/main/uk-mtd-nl-box3">JulyMarc/formal-finance-audits-2026</a>.</p>
+</header>
+
+<main class="w">
+<section>
+<p>Public consumer tax calculators look authoritative, yet almost none are checked against a formal specification of the statute. On <strong>14 December 2026</strong>, we formalized two live 2026 European tax regimes in pure <strong>Lean 4.36.0</strong> (zero Mathlib, zero floats, zero <code>sorry</code>, exact integer arithmetic) and ran a differential audit against <strong>12 live public calculators</strong> fetched on the same day:</p>
+<ul>
+<li><strong>UK Making Tax Digital for Income Tax</strong> — <em>The Income Tax (Digital Obligations) Regulations 2026</em> (<code>SI 2026/336</code>, regs 2, 4–7, 18–29, 30–44) across 7 live calculators and 12 statutory edge cases.</li>
+<li><strong>Dutch Box 3 (2025 &amp; 2026)</strong> — <em>Wet IB 2001</em> (Overbruggingswet box 3) &amp; <em>Wet tegenbewijsregeling box 3</em> (Hoge Raad 6 June 2024) across 5 live calculators and 8 statutory edge cases, cross-checked to the exact euro against all 7 official Belastingdienst 2025 &amp; 2026 worked examples.</li>
+</ul>
+
+<div class="kpis">
+<div class="kpi"><div class="val">7 / 12</div><div class="lbl">Live calculators with outright statutory calculation bugs (58.3%)</div></div>
+<div class="kpi"><div class="val">12 / 12</div><div class="lbl">Omit at least one mandatory statutory rule (100%)</div></div>
+<div class="kpi"><div class="val">+€2,318</div><div class="lbl">Worst Box 3 overstatement (missing <em>tegenbewijsregeling</em>)</div></div>
+<div class="kpi"><div class="val">21 theorems</div><div class="lbl">Pure Lean 4.36.0 proofs + 73 compile-time <code>#guard</code> checks</div></div>
+</div>
+</section>
+
+<section>
+<h2>1. Biggest Concrete Bugs Found</h2>
+<ul>
+<li><strong>TaxSimba.co.uk (UK MTD — 4/12):</strong> Uses <code>&gt;=</code> instead of statutory strict <code>&gt;</code> on all three cliffs (<code>£50,000</code>, <code>£30,000</code>, <code>£20,000</code>), falsely mandating taxpayers right on the boundary. Worse, its click handler completely ignores Question 2 (self-employed Yes/No) and Question 3 (rental Yes/No): an <strong>£80,000 PAYE-only employee</strong> answering No/No is still told they must join MTD in April 2026.</li>
+<li><strong>LandlordMTD.co.uk (UK MTD — 3/12):</strong> Still hardcodes the abandoned <strong>£10,000</strong> threshold instead of the enacted SI 2026/336 April 2028 £20,000 wave, uses <code>&gt;=</code> cliffs, and asks only for rental income — missing mandatory self-employment + property aggregation (reg 25(1)).</li>
+<li><strong>VermogenBox3.nl (NL Box 3 — 1/8, 8 distinct bugs):</strong> Fails 7 of 8 cases. Hardcodes 2024/2023 parameters (1.44% savings, 2.57% debt, €3,400/€6,800 drempel), computes 2025 HVV as <code>59,357 × 1.02 = €60,544</code> (higher than 2026!), subtracts full debt from <code>rendementsgrondslag</code>, and — critically — applies <code>heffingsvrij vermogen</code> to <code>werkelijk rendement</code>, violating Hoge Raad 6 June 2024. On the €100k @ 3% actual-return No-HVV trap (<code>NL_07</code>), it understates tax by <strong>-€438</strong> (€439 vs €877) and falsely advises filing <em>tegenbewijs</em> when forfaitair is actually €203 cheaper.</li>
+<li><strong>PensionPlanner.nl (NL Box 3 — 3/8):</strong> Omits the zero floor on <code>belastbaar rendement</code>, returning <strong><code>-€61</code> negative Box 3 tax</strong> on €200k bank savings + €120k debt (official tax: €0), and omits 2025 and <em>tegenbewijsregeling</em>.</li>
+<li><strong>Missing <em>Wet tegenbewijsregeling box 3</em> (+€2,318):</strong> 4 of 5 Dutch calculators omit the actual-return counter-evidence regime completely. On €200k investments earning 1% actual return (€2,000), taxpayers owe <strong>€720</strong> under <em>tegenbewijsregeling</em> rather than €3,037–€3,038 forfaitair — an overstatement of up to <strong>+€2,318</strong>.</li>
+</ul>
+</section>
+
+<section>
+<h2>2. UK MTD Audit Table (7 Live Calculators × 12 Edge Cases)</h2>
+<p>Verified against <code>TaxToolsFormal.UkMtd</code> (SI 2026/336; 11 theorems, 47/47 <code>#guard</code> checks). Every single audited UK tool missed reg 26(d) part-year annualization (e.g., £30k in 6 months annualizes to £60k, triggering April 2026).</p>
+<div class="tbl-wrap">
+<table>
+<thead>
+<tr>
+<th>Calculator</th>
+<th class="num">Pass / 12</th>
+<th>Statutory Defects &amp; Omissions Observed (14 Dec 2026)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ANNA Money</strong></td>
+<td class="num">8 / 12</td>
+<td>Strict <code>&gt;</code> &amp; 3 waves OK, but 2024-25 is a manual checkbox; omits reg 26(d) part-year annualization, SA109 deferral, digital-exclusion apply flow, and non-resident foreign-property exclusion.</td>
+</tr>
+<tr>
+<td><strong>TaxThreshold.co.uk</strong></td>
+<td class="num">8 / 12</td>
+<td>Exact pence strict <code>&gt;</code> and residence rules well modeled; misses part-year annualization; wrongly applies non-resident SA109 exemption to 2025-26 after reg 39 expires; no <code>CAN_APPLY_EXEMPTION</code> state.</td>
+</tr>
+<tr>
+<td><strong>NextroApp</strong></td>
+<td class="num">8 / 12</td>
+<td>Clean 3-year strict <code>&gt;</code> waterfall; omits part-year annualization, SA109 deferrals, exemptions, and non-resident foreign-property exclusion.</td>
+</tr>
+<tr>
+<td><strong>MTDEasy.co.uk</strong></td>
+<td class="num">8 / 12</td>
+<td>Multi-year strict <code>&gt;</code> waterfall + PAYE path; omits part-year annualization; <code>exemption==='yes'</code> still returns <code>in-scope</code> with only a footnote; omits non-resident foreign-property exception.</td>
+</tr>
+<tr>
+<td><strong>RentalBux.com</strong></td>
+<td class="num">8 / 12</td>
+<td><strong>Completely omits the April 2028 (£20,000) wave</strong> (only 2024/25 &amp; 2025/26 selectable); treats digital exclusion as automatic without HMRC application; omits annualization &amp; SA109.</td>
+</tr>
+<tr>
+<td><strong>TaxSimba.co.uk</strong></td>
+<td class="num bad">4 / 12</td>
+<td><strong>Uses <code>&gt;=</code> on all 3 cliffs</strong> (£50k/£30k/£20k); <strong>ignores Q2/Q3 Yes/No answers</strong> (£80k PAYE-only told Apr 2026); conflates 2024/25 with 2025/26; omits annualization &amp; exemptions.</td>
+</tr>
+<tr>
+<td><strong>LandlordMTD.co.uk</strong></td>
+<td class="num bad">3 / 12</td>
+<td><strong><code>&gt;=</code> cliff bug</strong>; <strong>stale £10,000 threshold</strong> (missing Apr 2028 £20k wave); rental-only input misses self-employment aggregation; omits annualization &amp; exemptions.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section>
+<h2>3. Dutch Box 3 Audit Table (5 Live Calculators × 8 Edge Cases)</h2>
+<p>Verified against <code>TaxToolsFormal.NlBox3</code> (2025 final &amp; 2026 Belastingdienst parameters + <em>Wet tegenbewijsregeling box 3</em>; 10 theorems, 26 <code>#guard</code> checks, 7/7 exact euro parity with official Belastingdienst examples). A ±€1 tolerance is granted for unrounded float <code>aandeel</code> conventions.</p>
+<div class="tbl-wrap">
+<table>
+<thead>
+<tr>
+<th>Calculator</th>
+<th class="num">Pass / 8</th>
+<th class="num">Worst Error</th>
+<th>Statutory Defects &amp; Omissions Observed (14 Dec 2026)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>RekenBuddy.nl</strong></td>
+<td class="num">6 / 8</td>
+<td class="num">+€2,317</td>
+<td>Accurate 2025 &amp; 2026 forfaitair math (benign +€2 float convention on partner split); <strong>zero <em>tegenbewijsregeling</em></strong> (+€2,317 on €200k @ 1% actual return).</td>
+</tr>
+<tr>
+<td><strong>Mr FOB</strong> (<em>financieelonafhankelijkblog.nl</em>)</td>
+<td class="num">5 / 8</td>
+<td class="num">+€2,318</td>
+<td><strong>5 bugs:</strong> wrong 2026 <code>drempel_schulden</code> (€3,700 vs €3,800); stale 2025 bank (1.44% vs 1.37%, +€24) &amp; debt (2.62% vs 2.70%) rates; <strong>partner debt drempel never doubled</strong> (-€46); zero <em>tegenbewijsregeling</em> (+€2,318).</td>
+</tr>
+<tr>
+<td><strong>PensionPlanner.nl</strong></td>
+<td class="num bad">3 / 8</td>
+<td class="num">+€2,318 / -€61</td>
+<td><strong>Negative tax bug:</strong> returns <strong>-€61</strong> on €200k bank + €120k debt (official: €0); 2026-only; zero <em>tegenbewijsregeling</em> (+€2,318).</td>
+</tr>
+<tr>
+<td><strong>Box3Exit.com</strong></td>
+<td class="num bad">2 / 8</td>
+<td class="num">+€2,318</td>
+<td>Accurate on debt-free 2026 forfaitair, but zero debt/<code>schuldendrempel</code> support, no 2025 selector, and zero 2025/2026 <em>tegenbewijsregeling</em> (+€2,318).</td>
+</tr>
+<tr>
+<td><strong>VermogenBox3.nl</strong></td>
+<td class="num bad">1 / 8</td>
+<td class="num bad">-€438</td>
+<td><strong>8 bugs:</strong> stale 1.44% savings (+€53), 6.00% 2025 investments, 2.57% debt, 2023 €3,400/€6,800 drempel; inverted 2025 HVV (€60,544, -€35); full-debt subtraction (+€93); double-applied partner drempel (+€72); <strong>applies HVV to <em>werkelijk rendement</em></strong> (-€438 &amp; wrong filing advice on <code>NL_07</code>).</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>An additional 7 candidate calculators (HMRC official server wizard, TapTax 404, Gorilla Accounting, PickUK, BerekenHet, Knab, and member-gated FiscAlert) were checked and logged honestly as server-only, 404, or paywalled — zero anti-bot gates or paywalls were bypassed.</p>
+</section>
+
+<section>
+<h2>4. Reproduce &amp; Sibling Studies</h2>
+<p>Every Lean 4.36.0 proof and the offline differential runner are published under the MIT license:</p>
+<ul>
+<li><strong>Code, Lean 4 proofs &amp; CSV matrix:</strong> <a href="https://github.com/JulyMarc/formal-finance-audits-2026/tree/main/uk-mtd-nl-box3">github.com/JulyMarc/formal-finance-audits-2026/tree/main/uk-mtd-nl-box3</a></li>
+<li><strong>Sibling study — Colombia CDT &amp; Mexico CAT (8/10 calculators diverge):</strong> <a href="https://oplomo.com/co/estudios/auditoria-calculadoras-cdt-diciembre-2026/">oplomo.com/co/estudios/auditoria-calculadoras-cdt-diciembre-2026/</a></li>
+<li><strong>Sibling study — Saudi VAT, Excise &amp; RETT Statute vs. GSTC Practice (50% boundary cliffs):</strong> <a href="https://vat.qa/gcc/saudi-gstc-vat-audit-2026-12/">vat.qa/gcc/saudi-gstc-vat-audit-2026-12/</a></li>
+</ul>
+
+<div class="note-box">
+<h3>Want a Lean-verified UK MTD or NL Box 3 checker for January 2027?</h3>
+<p style="margin-bottom:0">This page is a frozen point-in-time audit, not an ongoing tool. If you want a lightweight, browser-only UK MTD or NL Box 3 checker compiled directly from the verified Lean 4 spec ahead of the January 2027 filing season, <a href="https://github.com/JulyMarc/formal-finance-audits-2026/issues">open a GitHub issue</a> or <a href="mailto:hello@naliev.com">reach out directly</a>.</p>
+</div>
+</section>
+</main>
+
+<footer class="w">
+<a href="/">← Back to naliev.com</a>
+<a href="https://github.com/JulyMarc/formal-finance-audits-2026">GitHub Repo</a>
+<a href="mailto:hello@naliev.com">hello@naliev.com</a>
+</footer>
+</body>
+</html>
