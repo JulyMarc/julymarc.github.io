@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Literal VAT Formulas Fail in 50% of Saudi GSTC Disputes (60-Case Audit &amp; Lean 4 Witness Proofs)</title>
+<meta name="description" content="Point-in-time empirical audit (14 December 2026) of 60 random Saudi GSTC tax decisions (50.0% substantive divergence from literal formulas) with 25 machine-checked Lean 4.36.0 proofs.">
+<meta property="og:title" content="Why Literal VAT Formulas Fail in 50% of Saudi GSTC Disputes (60-Case Audit &amp; Lean 4 Witness Proofs)">
+<meta property="og:description" content="Point-in-time empirical audit of 60 random Saudi GSTC tax decisions (50.0% substantive divergence from literal formulas) with 25 machine-checked Lean 4.36.0 proofs.">
+<meta property="og:url" content="https://naliev.com/audits/saudi-gstc-vat-audit-2026-12/">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://naliev.com/audits/saudi-gstc-vat-audit-2026-12/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cg fill='%23222833'%3E%3Ccircle cx='2' cy='3' r='1.3'/%3E%3Ccircle cx='4.5' cy='12' r='1.3'/%3E%3Ccircle cx='6' cy='6' r='1.3'/%3E%3C/g%3E%3Crect x='8' y='6.6' width='8' height='2.8' rx='1.4' fill='%232e4fc9'/%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Familjen Grotesk";font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/familjen-grotesk-latin.woff2) format("woff2")}
+:root{--ground:oklch(97.5% .004 240);--ink:oklch(20% .01 250);--muted:oklch(48% .01 250);--line:oklch(88% .006 250);--accent:oklch(47% .19 262);--surface:oklch(94.5% .005 240);--m:clamp(16px,5vw,80px);color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ground:oklch(17% .01 250);--ink:oklch(94% .005 240);--muted:oklch(72% .01 250);--line:oklch(32% .01 250);--accent:oklch(72% .13 262);--surface:oklch(21% .01 250)}}
+:root[data-theme=dark]{--ground:oklch(17% .01 250);--ink:oklch(94% .005 240);--muted:oklch(72% .01 250);--line:oklch(32% .01 250);--accent:oklch(72% .13 262);--surface:oklch(21% .01 250)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--ground);color:var(--ink);font:400 18px/1.55 "Familjen Grotesk","Helvetica Neue",Arial,sans-serif;font-kerning:normal}
+.w{padding-inline:var(--m);max-width:1120px;margin-inline:auto}
+nav{padding-block:28px 16px;font-size:16px;color:var(--muted)}
+header{padding-block:16px 36px;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(28px,3.6vw,42px);line-height:1.15;font-weight:600;max-width:26ch;letter-spacing:-.015em}
+.stamp{margin-top:16px;padding:12px 16px;border-left:2px solid var(--accent);background:var(--surface);font-size:16px;color:var(--muted);max-width:68ch}
+.stamp strong{color:var(--ink);font-weight:600}
+main{padding-block:36px 24px}
+section{margin-bottom:48px}
+h2{font-size:22px;font-weight:600;margin-bottom:14px;padding-top:8px}
+h3{font-size:18px;font-weight:600;margin:24px 0 8px}
+p{max-width:66ch;margin-bottom:14px}
+ul,ol{max-width:66ch;padding-left:20px;margin-bottom:16px}
+li{margin-bottom:8px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:var(--surface);padding:1px 5px;border-radius:3px}
+a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:2px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:24px 0 32px}
+.kpi{border-top:1px solid var(--line);padding-top:14px}
+.kpi .val{font-size:32px;font-weight:600;line-height:1.15}
+.kpi .lbl{font-size:15px;color:var(--muted);margin-top:4px}
+.tbl-wrap{overflow-x:auto;margin:16px 0 20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.45;text-align:left}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+th{font-weight:600;color:var(--muted);white-space:nowrap}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bad{font-weight:600}
+.note-box{border:1px solid var(--line);padding:18px 20px;margin-top:20px;max-width:66ch}
+.note-box h3{margin-top:0}
+footer{display:flex;flex-wrap:wrap;gap:8px 36px;padding-block:36px 56px;border-top:1px solid var(--line);font-size:16px}
+footer a{padding-block:6px}
+@media (max-width:720px){body{font-size:16px}th,td{padding:8px 8px}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Why Literal VAT Formulas Fail in 50% of Saudi GSTC Disputes (60-Case Audit & Lean 4 Witness Proofs)",
+  "description": "Point-in-time empirical audit of 60 random Saudi GSTC tax decisions (50.0% substantive divergence from literal formulas) with 25 machine-checked Lean 4.36.0 proofs.",
+  "url": "https://naliev.com/audits/saudi-gstc-vat-audit-2026-12/",
+  "datePublished": "2026-12-14",
+  "dateModified": "2026-12-14",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "name": "N. Aliev",
+    "url": "https://naliev.com/"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "N. Aliev",
+    "url": "https://naliev.com/"
+  },
+  "about": [
+    "Saudi Arabia VAT",
+    "GSTC tax disputes",
+    "ZATCA",
+    "Lean 4 formal verification"
+  ],
+  "codeRepository": "https://github.com/JulyMarc/formal-finance-audits-2026/tree/main/sa-vat-gstc"
+}
+</script>
+</head>
+<body>
+<nav class="w"><a href="/">N. Aliev</a> / Audits</nav>
+<header class="w">
+<h1>Why Literal VAT Formulas Fail in 50% of Saudi GSTC Disputes (60-Case Audit &amp; Lean 4 Witness Proofs)</h1>
+<p class="stamp"><strong>Point-in-time empirical research snapshot: 14 December 2026.</strong> Independent academic/technical analysis — not legal or tax advice, not affiliated with ZATCA or GSTC (archived study, not a live monitor). Proofs and reproduction code are archived in <a href="https://github.com/JulyMarc/formal-finance-audits-2026/tree/main/sa-vat-gstc">JulyMarc/formal-finance-audits-2026</a>.</p>
+</header>
+
+<main class="w">
+<section>
+<p>Tax engines and ERP rules typically evaluate statutory text literally. On <strong>14 December 2026</strong>, we tested whether literal statutory formulas match binding tribunal outcomes across a pre-registered random sample of <strong>60 public Saudi tax committee (GSTC) decisions</strong> (<code>seed = 20261214</code>) drawn from <strong>543 anonymized rulings</strong>, and formalized the empirical boundaries in pure <strong>Lean 4.36.0</strong> (zero Mathlib, zero <code>sorry</code>, exact integer SAR arithmetic).</p>
+
+<div class="kpis">
+<div class="kpi"><div class="val">30 / 60</div><div class="lbl">Substantive divergence from literal formulas (50.0%; 95% CI [37.7%, 62.3%])</div></div>
+<div class="kpi"><div class="val">25 / 54</div><div class="lbl">VAT-only substantive divergence (46.3%; 95% CI [33.7%, 59.4%])</div></div>
+<div class="kpi"><div class="val">+1,800,000 SAR</div><div class="lbl">Largest single proven witness delta (eligible-person refund cliff)</div></div>
+<div class="kpi"><div class="val">25 theorems</div><div class="lbl">Pure Lean 4.36.0 proofs (0 <code>sorry</code>; 11 witnesses + 14 structural)</div></div>
+</div>
+</section>
+
+<section id="findings">
+<h2>1. Sample &amp; Divergence Breakdown (60 of 543 Decisions)</h2>
+<p>We drew a pre-registered random sample of 60 decisions (<code>seed = 20261214</code>; 54 VAT, 4 Excise, 2 RETT) from a corpus of 543 anonymized public decisions of the Saudi General Secretariat of Tax Committees (GSTC: 380 appellate TVAC and 163 first-instance TVDR rulings spanning 2020-01-22 to 2026-11-15; corpus split: 510 VAT at 93.9%, 17 RETT at 3.1%, 16 Excise at 2.9%). Each decision was reviewed through its final appellate operative holding.</p>
+<div class="tbl-wrap">
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th class="num">Count</th>
+<th class="num">Share</th>
+<th class="num">95% Wilson CI</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cat A (strict — all 60)</strong></td>
+<td class="num bad">30 / 60</td>
+<td class="num bad">50.0%</td>
+<td class="num">[37.7%, 62.3%]</td>
+<td>Substantive divergence where a literal statutory formula yields the wrong tax outcome</td>
+</tr>
+<tr>
+<td><strong>Cat A (strict — VAT only)</strong></td>
+<td class="num bad">25 / 54</td>
+<td class="num bad">46.3%</td>
+<td class="num">[33.7%, 59.4%]</td>
+<td>Substantive divergence within the 54 VAT cases (41.7% of the full 60-case sample)</td>
+</tr>
+<tr>
+<td><strong>Cat C (mixed / summary)</strong></td>
+<td class="num">4 / 60</td>
+<td class="num">6.7%</td>
+<td class="num">[2.6%, 15.9%]</td>
+<td>Mixed procedural-substantive or summary affirmances; isolated from strict Cat A (Cat A + C = 56.7%)</td>
+</tr>
+<tr>
+<td><strong>Cat B (procedural / factual)</strong></td>
+<td class="num">26 / 60</td>
+<td class="num">43.3%</td>
+<td class="num">[31.6%, 55.9%]</td>
+<td>Time bars, finality up to SAR 50,000, strike-offs, procedural remands, document-completeness audits</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Anti-inflation controls excluded all procedural dismissals, penalty amnesties, portal-outage or bank-guarantee remands, and purely factual ledger audits from Cat A. Multi-tier 2026 PDFs combining a first-instance TVDR ruling with a reversing TVAC judgment were scored strictly on the binding appellate outcome.</p>
+</section>
+
+<section id="traps">
+<h2>2. Six Empirical Formula-versus-Practice Boundaries</h2>
+<p>Across the 60-case sample and full 543-decision corpus, substantive divergences cluster around six recurring boundaries where ERP tax logic or a literal reading of the statute parts ways with GSTC practice:</p>
+<ol>
+<li><strong>Early-payment cash discount asymmetry (GCC Art. 47; VAT IR Art. 40, 54).</strong> Even when suppliers declared 100% gross output VAT and issued no credit note, appellate rulings required the buyer to reduce input VAT proportionally on early-payment cash discounts (<code>gstc-tvac-v-239685-2024</code>, <code>gstc-tvac-v-239682-2024</code>; witness delta <strong>+540,000 SAR</strong>).</li>
+<li><strong>Sales returns without Art. 54 credit notes vs. pre-invoice healthcare cancellations (VAT IR Art. 40, 54).</strong> A SAR 15M sales-return reduction was disallowed in full for lacking compliant Article 54 credit notes (<code>gstc-tvac-v-152406-2022</code>; witness delta <strong>+750,000 SAR</strong>). Conversely, pre-invoice hospital order cancellations and medical insurer claim rejections sit outside Article 40 and do not require credit notes (<code>gstc-tvac-v-175007-2023</code>, <code>gstc-tvac-v-174997-2023</code>).</li>
+<li><strong>Formal invoice and FATOORA defects (GCC Art. 48; VAT IR Art. 49(7), 53(5); FATOORA).</strong> English-only invoices, invoices missing the buyer's exact Commercial Register legal name, and handwritten purchase invoices issued after FATOORA Phase 1 (2021-12-04) result in 100% input-VAT disallowance (<code>gstc-tvdr-vtr-2021-241</code>, <code>gstc-tvdr-vtr-2021-243</code>, <code>gstc-tvac-vt-2025-273235</code>; witness deltas <strong>+50,000 SAR</strong> and <strong>+4,995 SAR</strong>). Documented Ministry of Commerce branch conversion with prior-TIN cancellation cures a name/TIN mismatch (<code>gstc-tvac-v-143157-2022</code>), and an invoice-named motor insurer remains the taxable customer for out-of-network repairs (<code>gstc-tvac-vt-2025-268967</code>).</li>
+<li><strong>Transitional Art. 79(3) anticipation cliff (VAT IR Art. 79(3); GCC 36th Summit).</strong> Although literal Article 79(3)(a) references contracts signed before 2017-05-30 for transitional zero-rating, TVAC treated contracts signed after the 2015-12-10 GCC 36th Summit as anticipating VAT and strictly enforced written customer deduction certificates (<code>gstc-tvac-va-2021-74</code>, <code>gstc-tvac-v-136254-2022</code>, <code>gstc-tvac-vt-2026-274597</code>; witness delta <strong>+200,000 SAR</strong>).</li>
+<li><strong>IFRS unbilled revenue accruals vs. Art. 20 continuous supply and constructive possession (GCC Art. 23; VAT IR Art. 20).</strong> TVAC cancelled assessments on pure IFRS unbilled revenue accruals for milestone contracts, holding they are not Article 20 continuous supplies (<code>gstc-tvac-v-242143-2024-</code>, <code>gstc-tvac-v-242159-2024-</code>). By contrast, where a lessee retained constructive possession of leased equipment, VAT fell due despite zero invoices issued and zero cash collected (<code>gstc-tvac-va-2021-147</code>; witness delta <strong>+100,000 SAR</strong>).</li>
+<li><strong>Principal vs. disclosed agent gross-base explosion, First-Home (A/86), refunds, RETT and Excise (GCC Art. 1; VAT IR Art. 14, 70(14), 71–72; A/86; MR 712; Excise IR Art. 2(1)).</strong> Failing cumulative ZATCA Agents Guide criteria expands an intermediary's VAT base from commission to 100% gross value (<code>gstc-tvac-vt-2025-273235</code>; witness delta <strong>+997,500 SAR</strong>), whereas cancellation fees charged under 24 hours before service are out-of-scope liquidated damages (<code>gstc-tvac-v-246194-2024</code>). Under Royal Order A/86, state bearing of First-Home VAT does not relieve the seller from declaring output VAT upon Ministry of Justice deed transfer (<code>gstc-tvac-v-133667-2022</code>; <strong>+120,000 SAR</strong>). Developer refunds fail when off-project municipal costs fall outside licensed project accounts (<code>gstc-tvac-v-234130-2024</code>; <strong>+300,000 SAR</strong>), and eligible-person refunds fail when registration approval occurs after the claim year (<code>gstc-tvac-v-246746-2024</code>, <code>gstc-tvac-v-246744-2024</code>; <strong>+1,800,000 SAR</strong>). Beyond VAT, RETT rulings reject neighborhood-average proxies in favor of property-specific valuation while barring retroactive Royal Decree M/84 penalties (<code>gstc-tvac-va-2026-277920</code>, <code>gstc-tvac-va-2026-280772</code>), and pre-2026 Excise rulings applied 50% tax to any added trace glucose below the 0.5 g/100 g food-label rounding threshold until the 2026-01-01 sugar-tier reform (<code>gstc-tvac-va-2026-281631</code>, <code>gstc-tvac-va-2026-282159</code>, <code>gstc-tvac-va-2026-272911</code>; <strong>+117,000 SAR</strong>).</li>
+</ol>
+</section>
+
+<section id="lean-proofs">
+<h2>3. Lean 4 Formalization: 25 Machine-Checked Theorems (0 sorry, zero Mathlib)</h2>
+<p>To make each boundary falsifiable and reproducible, we formalized an independent integer-SAR transaction model in pure Lean 4.36.0 (<code>SaTaxFormal</code>) contrasting a literal statute evaluator (<code>naiveStatuteEval</code>) against a GSTC judicial-practice evaluator (<code>gstcPracticeEval</code>). All 25 theorems compile with zero <code>sorry</code>, zero custom axioms, and zero external dependencies in the <a href="https://github.com/JulyMarc/formal-finance-audits-2026/tree/main/sa-vat-gstc">open GitHub repository (formal-finance-audits-2026 / sa-vat-gstc)</a>.</p>
+<div class="tbl-wrap">
+<table>
+<thead>
+<tr>
+<th>Witness theorem</th>
+<th>Cited GSTC IDs</th>
+<th class="num">Naive SAR</th>
+<th class="num">GSTC SAR</th>
+<th class="num">Proven delta (SAR)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>witness_inputVat_art53_english_name_trap</code></td>
+<td><code>gstc-tvdr-vtr-2021-241, -243</code></td>
+<td class="num">-50,000</td>
+<td class="num">0</td>
+<td class="num bad">+50,000</td>
+</tr>
+<tr>
+<td><code>witness_inputVat_fatoora_handwritten_trap</code></td>
+<td><code>gstc-tvac-vt-2025-273235</code></td>
+<td class="num">-4,995</td>
+<td class="num">0</td>
+<td class="num bad">+4,995</td>
+</tr>
+<tr>
+<td><code>witness_earlyPaymentDiscount_asymmetric_trap</code></td>
+<td><code>gstc-tvac-v-239685-2024, -239682-2024</code></td>
+<td class="num">-3,000,000</td>
+<td class="num">-2,460,000</td>
+<td class="num bad">+540,000</td>
+</tr>
+<tr>
+<td><code>witness_salesReturn_missing_art54_creditNote</code></td>
+<td><code>gstc-tvac-v-152406-2022</code></td>
+<td class="num">0</td>
+<td class="num">750,000</td>
+<td class="num bad">+750,000</td>
+</tr>
+<tr>
+<td><code>witness_transitional_art79_gcc2015_anticipation_cliff</code></td>
+<td><code>gstc-tvac-va-2021-74, gstc-tvac-v-136254-2022</code></td>
+<td class="num">0</td>
+<td class="num">200,000</td>
+<td class="num bad">+200,000</td>
+</tr>
+<tr>
+<td><code>witness_firstHome_a86_seller_output_trap</code></td>
+<td><code>gstc-tvac-v-133667-2022</code></td>
+<td class="num">0</td>
+<td class="num">120,000</td>
+<td class="num bad">+120,000</td>
+</tr>
+<tr>
+<td><code>witness_developerRefund_mr1754_book_entry_cliff</code></td>
+<td><code>gstc-tvac-v-234130-2024</code></td>
+<td class="num">-300,000</td>
+<td class="num">0</td>
+<td class="num bad">+300,000</td>
+</tr>
+<tr>
+<td><code>witness_intermediary_principal_gross_base_cliff</code></td>
+<td><code>gstc-tvac-vt-2025-273235</code></td>
+<td class="num">52,500</td>
+<td class="num">1,050,000</td>
+<td class="num bad">+997,500</td>
+</tr>
+<tr>
+<td><code>witness_eligiblePerson_refund_regDate_cliff</code></td>
+<td><code>gstc-tvac-v-246746-2024, -246744-2024</code></td>
+<td class="num">-1,800,000</td>
+<td class="num">0</td>
+<td class="num bad">+1,800,000</td>
+</tr>
+<tr>
+<td><code>witness_excise_traceGlucose_pre2026_cliff</code></td>
+<td><code>gstc-tvac-va-2026-281631, -282159, -272911</code></td>
+<td class="num">0</td>
+<td class="num">117,000</td>
+<td class="num bad">+117,000</td>
+</tr>
+<tr>
+<td><code>witness_uninvoicedLease_constructivePossession_cliff</code></td>
+<td><code>gstc-tvac-va-2021-147</code></td>
+<td class="num">0</td>
+<td class="num">100,000</td>
+<td class="num bad">+100,000</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Beyond the 11 concrete witnesses (deltas from <strong>+4,995 SAR</strong> to <strong>+1,800,000 SAR</strong>), the library proves 14 structural theorems:</p>
+<ul>
+<li><strong>10 general predicate characterization theorems</strong> (<code>gen_*</code>) giving exact symbolic divergence formulas across arbitrary SAR amounts and transaction dates.</li>
+<li><strong>3 taxpayer-protective safe-harbor theorems</strong> (<code>safeHarbor_branchConversion_cures_tin_mismatch</code>, <code>safeHarbor_insurerRejection_no_art54_needed</code>, <code>safeHarbor_unbilledIfRsAccrual_zero_vat</code>).</li>
+<li><strong>1 master soundness theorem</strong> (<code>cleanTransaction_exact_agreement</code>) proving that whenever none of the empirical traps fire, <code>gstcPracticeEval tx = naiveStatuteEval tx</code> identically.</li>
+</ul>
+</section>
+
+<section id="scope">
+<h2>4. Scope, Hygiene &amp; Disclaimer</h2>
+<p><strong>Point-in-time empirical research snapshot as of 14 December 2026. Independent academic/technical analysis — not legal or tax advice, not affiliated with ZATCA or GSTC.</strong></p>
+<p>This note publishes aggregate statistics, anonymized pattern summaries, public GSTC decision identifiers as citations, and independent formal-verification code only. It reproduces no statutory full text, no verbatim Arabic decision excerpts, and no taxpayer-identifying information. Saudi tribunal practice reflects Saudi Arabia's VAT, RETT and Excise framework.</p>
+</section>
+
+<section id="reproduce">
+<h2>5. Reproduce &amp; Sibling Studies</h2>
+<p>Every Lean 4.36.0 proof and the pre-registered sampling/audit artifacts are published under the MIT license:</p>
+<ul>
+<li><strong>Code, Lean 4 proofs &amp; dataset summary:</strong> <a href="https://github.com/JulyMarc/formal-finance-audits-2026/tree/main/sa-vat-gstc">github.com/JulyMarc/formal-finance-audits-2026/tree/main/sa-vat-gstc</a></li>
+<li><strong>Sibling study — UK MTD &amp; Dutch Box 3 Tax Calculators (7/12 had statutory bugs):</strong> <a href="/audits/uk-mtd-nl-box3-2026-12/">naliev.com/audits/uk-mtd-nl-box3-2026-12/</a></li>
+<li><strong>Sibling study — Colombia CDT &amp; Mexico CAT (8/10 calculators diverge):</strong> <a href="https://oplomo.com/co/estudios/auditoria-calculadoras-cdt-diciembre-2026/">oplomo.com/co/estudios/auditoria-calculadoras-cdt-diciembre-2026/</a></li>
+</ul>
+
+<div class="note-box">
+<h3>Interested in Lean-verified Saudi VAT rule diffs linked to GSTC practice?</h3>
+<p style="margin-bottom:0">This page is a frozen point-in-time audit snapshot, not an ongoing tracker. If you want to discuss the formal model or request a custom rule-diff verification, <a href="https://github.com/JulyMarc/formal-finance-audits-2026/issues">open a GitHub issue</a> or <a href="mailto:hello@naliev.com">reach out directly</a>.</p>
+</div>
+</section>
+</main>
+
+<footer class="w">
+<a href="/">← Back to naliev.com</a>
+<a href="https://github.com/JulyMarc/formal-finance-audits-2026">GitHub Repo</a>
+<a href="mailto:hello@naliev.com">hello@naliev.com</a>
+</footer>
+</body>
+</html>
