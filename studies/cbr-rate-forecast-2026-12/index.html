@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Point-in-Time Bank of Russia Key Rate Forecasting (2014–2026): Beating the OFZ Curve by 36% — and Why It Still Has Zero Bond Alpha</title>
+<meta name="description" content="Pre-registered point-in-time empirical study (16 December 2026) of Bank of Russia Key Rate forecasting (2014–2026): 41.7 bps MAE vs 65.3 bps OFZ curve (p_DM = 0.0105), locked 18 Dec 2026 Hold (61.5%) call, and -22.2% net OFZ backtest PnL.">
+<meta property="og:title" content="Point-in-Time Bank of Russia Key Rate Forecasting (2014–2026): Beating the OFZ Curve by 36% — and Why It Still Has Zero Bond Alpha">
+<meta property="og:description" content="Strict point-in-time walk-forward study across 109 CBR meetings (2014–2026): 41.7 bps MAE vs 65.3 bps OFZ curve (-36.1%, p_DM = 0.0105), locked 18 Dec 2026 Hold (61.5%) call, and why better rate forecasts yielded -22.2% net OFZ bond PnL.">
+<meta property="og:url" content="https://naliev.com/studies/cbr-rate-forecast-2026-12/">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://naliev.com/studies/cbr-rate-forecast-2026-12/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cg fill='%23222833'%3E%3Ccircle cx='2' cy='3' r='1.3'/%3E%3Ccircle cx='4.5' cy='12' r='1.3'/%3E%3Ccircle cx='6' cy='6' r='1.3'/%3E%3C/g%3E%3Crect x='8' y='6.6' width='8' height='2.8' rx='1.4' fill='%232e4fc9'/%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/familjen-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Familjen Grotesk";font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/familjen-grotesk-latin.woff2) format("woff2")}
+:root{--ground:oklch(97.5% .004 240);--ink:oklch(20% .01 250);--muted:oklch(48% .01 250);--line:oklch(88% .006 250);--accent:oklch(47% .19 262);--surface:oklch(94.5% .005 240);--m:clamp(16px,5vw,80px);color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ground:oklch(17% .01 250);--ink:oklch(94% .005 240);--muted:oklch(72% .01 250);--line:oklch(32% .01 250);--accent:oklch(72% .13 262);--surface:oklch(21% .01 250)}}
+:root[data-theme=dark]{--ground:oklch(17% .01 250);--ink:oklch(94% .005 240);--muted:oklch(72% .01 250);--line:oklch(32% .01 250);--accent:oklch(72% .13 262);--surface:oklch(21% .01 250)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--ground);color:var(--ink);font:400 18px/1.55 "Familjen Grotesk","Helvetica Neue",Arial,sans-serif;font-kerning:normal}
+.w{padding-inline:var(--m);max-width:1120px;margin-inline:auto}
+nav{padding-block:28px 16px;font-size:16px;color:var(--muted)}
+header{padding-block:16px 36px;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(28px,3.6vw,42px);line-height:1.15;font-weight:600;max-width:26ch;letter-spacing:-.015em}
+.stamp{margin-top:16px;padding:12px 16px;border-left:2px solid var(--accent);background:var(--surface);font-size:16px;color:var(--muted);max-width:68ch}
+.stamp strong{color:var(--ink);font-weight:600}
+main{padding-block:36px 24px}
+section{margin-bottom:48px}
+h2{font-size:22px;font-weight:600;margin-bottom:14px;padding-top:8px}
+h3{font-size:18px;font-weight:600;margin:24px 0 8px}
+p{max-width:66ch;margin-bottom:14px}
+ul{max-width:66ch;padding-left:20px;margin-bottom:16px}
+li{margin-bottom:8px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:var(--surface);padding:1px 5px;border-radius:3px}
+a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:2px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:24px 0 32px}
+.kpi{border-top:1px solid var(--line);padding-top:14px}
+.kpi .val{font-size:32px;font-weight:600;line-height:1.15}
+.kpi .lbl{font-size:15px;color:var(--muted);margin-top:4px}
+.tbl-wrap{overflow-x:auto;margin:16px 0 20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.45;text-align:left}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+th{font-weight:600;color:var(--muted);white-space:nowrap}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bad{font-weight:600}
+.note-box{border:1px solid var(--line);padding:18px 20px;margin-top:20px;max-width:66ch}
+.note-box h3{margin-top:0}
+footer{display:flex;flex-wrap:wrap;gap:8px 36px;padding-block:36px 56px;border-top:1px solid var(--line);font-size:16px}
+footer a{padding-block:6px}
+@media (max-width:720px){body{font-size:16px}th,td{padding:8px 8px}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Point-in-Time Bank of Russia Key Rate Forecasting (2014–2026): Beating the OFZ Curve by 36% — and Why It Still Has Zero Bond Alpha",
+  "description": "Pre-registered point-in-time empirical study of Bank of Russia Key Rate forecasting across 109 meetings (2014–2026), achieving 41.7 bps MAE vs 65.3 bps OFZ curve (p_DM = 0.0105) with a locked 18 December 2026 out-of-sample call and honest negative results.",
+  "url": "https://naliev.com/studies/cbr-rate-forecast-2026-12/",
+  "datePublished": "2026-12-16",
+  "inLanguage": "en",
+  "author": {
+    "@type": "Person",
+    "name": "N. Aliev",
+    "url": "https://naliev.com/"
+  }
+}
+</script>
+</head>
+<body>
+<nav class="w"><a href="/">N. Aliev</a> / Studies</nav>
+<header class="w">
+<h1>Point-in-Time Bank of Russia Key Rate Forecasting (2014–2026): Beating the OFZ Curve by 36% — and Why It Still Has Zero Bond Alpha</h1>
+<p class="stamp"><strong>Pre-registered public forecast timestamp: 16 December 2026 (2 days before the 18 December 2026 Bank of Russia Board meeting).</strong> Strict point-in-time empirical research study (109 historical meetings 2014–2026; 24/24 automated zero-leakage &amp; invariant checks). Not investment advice.</p>
+</header>
+
+<main class="w">
+<section>
+<p>Monetary policy forecasting on emerging-market rate cycles typically fails in one of two ways: silent publication-lag leakage in backtests, or confusing statistical superiority over a yield curve with tradable bond alpha. On <strong>16 December 2026</strong>, two days ahead of the Bank of Russia Board meeting, we pre-registered a frozen out-of-sample forecast alongside a full strict point-in-time (PIT) walk-forward ablation across <strong>109 historical meetings (2014–2026)</strong>.</p>
+
+<div class="kpis">
+<div class="kpi"><div class="val">41.7 bps</div><div class="lbl">Champion MAE vs <code>65.3 bps</code> OFZ curve (<code>-36.1%</code>, <code>p_DM = 0.0105</code>, 2022–2026 scheduled <code>n=39</code>)</div></div>
+<div class="kpi"><div class="val">71.8% / 76.0%</div><div class="lbl">3-class direction accuracy (<code>2022–2026</code> sched / <code>2018–2026</code> all)</div></div>
+<div class="kpi"><div class="val">Hold (61.5%)</div><div class="lbl">Locked 18 Dec 2026 OOS call (<code>+24.6 bps</code> median; <code>Hike 26.1% / Cut 12.5%</code>)</div></div>
+<div class="kpi"><div class="val">-22.2% net</div><div class="lbl">OFZ bond backtest PnL (better rate forecast &ne; tradable bond alpha)</div></div>
+</div>
+</section>
+
+<section id="forecast">
+<h2>1. Locked Out-of-Sample Forecast for 18 December 2026</h2>
+<div class="note-box">
+<h3>Pre-Registered Meeting Call (Committed 16 Dec 2026)</h3>
+<p><strong>Meeting date:</strong> <code>2026-12-18</code> &middot; <strong>Strict PIT cutoff:</strong> <code>2026-12-14</code> &middot; <strong>Current Key Rate:</strong> <code>14.0%</code></p>
+<p><strong>Champion (<code>v4b_cross_median</code>, zero learned meta-weights):</strong></p>
+<ul>
+<li><strong>Regression median:</strong> <strong><code>+24.6 bps</code></strong> (mean <code>+23.3 bps</code>, CBR discrete grid <code>+25.0 bps</code>)</li>
+<li><strong>3-class probabilities:</strong> <strong><code>Hold 61.5%</code> / <code>Hike 26.1%</code> / <code>Cut 12.5%</code></strong></li>
+<li><strong>Constituent families:</strong> <code>v4_credit_infom</code> (<code>+27.9 bps</code>, <code>Hold 58.9%</code>), <code>v4b_sched_clip200</code> (<code>+17.6 bps</code>, <code>Hold 62.4%</code>), <code>v4_ordinal_discrete</code> (<code>+24.6 bps</code>, <code>Hold 63.1%</code>)</li>
+<li><strong>Key PIT inputs as of 14 Dec 2026:</strong> 1Y OFZ spread <code>+0.39 pp</code>, prior CBR guidance <code>0</code> (neutral), Rosstat 4-week CPI <code>27.9%</code> SAAR, corporate credit <code>+12.7%</code> YoY (<code>+2.2%</code> MoM), retail credit <code>+5.2%</code> YoY, inFOM 1Y inflation expectations <code>13.5%</code>, CBR Enterprise Monitoring business climate <code>-6.7</code> SA &amp; credit conditions <code>-12.2</code> (<code>-5.2</code> 3m tightening).</li>
+</ul>
+<p style="margin-bottom:0"><strong>Canonical payload SHA-256 commitment:</strong> <code style="word-break:break-all">fbb1ba60ed48bc3df4ffe0d9b4bf9ff2b4dbbb9bf5d1e2eb129348740567dd4</code> (committed to GitHub Pages on 16 December 2026; actual decision will be appended after 18 December 2026).</p>
+</div>
+</section>
+
+<section id="protocol">
+<h2>2. Research Protocol &amp; Strict Point-in-Time Guardrails</h2>
+<p>Evaluation runs on an expanding walk-forward grid from <code>2018-01-01</code> to <code>2026-12-14</code> covering <strong><code>75</code> out-of-sample (OOS) meetings</strong> (<code>71</code> scheduled, <code>4</code> emergency unscheduled) drawn from a total corpus of <strong><code>109</code> past meetings</strong> since 2014.</p>
+<p>Every run enforces strict point-in-time boundaries verified by <strong><code>24/24</code> automated pytest checks</strong>:</p>
+<ul>
+<li><strong>Fold cutoff integrity:</strong> <code>meeting_date &lt;= cutoff_date(t)</code> strictly enforced for every training fold.</li>
+<li><strong>Publication lags:</strong> <code>&gt;= 45-day</code> monthly CPI publication lag; <code>+2-day</code> Rosstat weekly CPI release lag.</li>
+<li><strong>Conservative survey &amp; credit dates:</strong> Conservative month-end release dates for CBR credit (<code>credit_m2x</code>), inFOM household inflation expectations, and CBR Enterprise Monitoring.</li>
+<li><strong>Press-release causality:</strong> Previous meeting&rsquo;s press release must satisfy release date strictly <code>&lt; cutoff_date</code>.</li>
+<li><strong>In-fold fitting &amp; raw evaluation:</strong> All imputers, scalers, PCA, and target transforms are fit strictly inside each training fold; evaluation is always computed on unclipped actual <code>y_true_bps</code>.</li>
+</ul>
+</section>
+
+<section id="ablation">
+<h2>3. Step-by-Step Ablation Progression (<code>T-1</code>, <code>2022–2026 scheduled</code>, <code>n = 39</code>)</h2>
+<p>Each model step adds a single verified PIT information set or aggregation change, evaluated at <code>T-1</code> against the market curve baseline and the prior step:</p>
+<div class="tbl-wrap">
+<table>
+<thead>
+<tr>
+<th>Model / Variant</th>
+<th class="num">MAE (bps)</th>
+<th class="num">3-Class Acc</th>
+<th class="num">&plusmn;25 bps</th>
+<th class="num">Brier</th>
+<th class="num"><code>p_DM</code> vs Market</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Baseline_MarketCurve</code></td>
+<td class="num">65.3</td>
+<td class="num">56.4%</td>
+<td class="num">40.0%</td>
+<td class="num">&mdash;</td>
+<td class="num">&mdash;</td>
+<td>OFZ G-Curve + RUONIA spreads</td>
+</tr>
+<tr>
+<td><code>v2</code></td>
+<td class="num">46.9</td>
+<td class="num">56.4%</td>
+<td class="num">41.0%</td>
+<td class="num">0.4789</td>
+<td class="num">0.0510</td>
+<td>PIT market + macro ensemble</td>
+</tr>
+<tr>
+<td><code>v3b_guidance</code></td>
+<td class="num">47.0</td>
+<td class="num">69.2%</td>
+<td class="num">43.6%</td>
+<td class="num">0.3796</td>
+<td class="num">0.0442</td>
+<td>+ prior CBR press-release signal (<code>+12.8 pp</code> 3-class accuracy)</td>
+</tr>
+<tr>
+<td><code>v3_full</code></td>
+<td class="num">46.4</td>
+<td class="num">66.7%</td>
+<td class="num">43.6%</td>
+<td class="num">0.3704</td>
+<td class="num">0.0357</td>
+<td>+ Rosstat weekly CPI + guidance</td>
+</tr>
+<tr>
+<td><code>v4_credit_infom</code></td>
+<td class="num">45.0</td>
+<td class="num">64.1%</td>
+<td class="num">43.6%</td>
+<td class="num">0.3590</td>
+<td class="num">0.0175</td>
+<td>+ CBR credit + inFOM + Enterprise Monitoring</td>
+</tr>
+<tr>
+<td><strong><code>v4b_cross_median</code> (Median)</strong></td>
+<td class="num"><strong>41.8</strong></td>
+<td class="num"><strong>71.8%</strong></td>
+<td class="num"><strong>51.3%</strong></td>
+<td class="num"><strong>0.3470</strong></td>
+<td class="num"><strong>0.0131</strong></td>
+<td>Median across 3 families, 0 meta-weights (<code>pDM_v4 = 0.0332</code>, <code>pBt_v4 = 0.0100</code>)</td>
+</tr>
+<tr>
+<td><strong><code>v4b_cross_median</code> (Discrete Grid)</strong></td>
+<td class="num"><strong>41.7</strong></td>
+<td class="num"><strong>71.8%</strong></td>
+<td class="num"><strong>59.0%</strong></td>
+<td class="num">0.3470</td>
+<td class="num"><strong>0.0105</strong></td>
+<td>Snapped to discrete CBR rate grid</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<h3>Multi-Slice Robustness Check (<code>v4b_cross_median</code>, <code>T-1</code>)</h3>
+<div class="tbl-wrap">
+<table>
+<thead>
+<tr>
+<th>Evaluation Slice</th>
+<th class="num">Median / Grid MAE</th>
+<th class="num"><code>v4</code> MAE</th>
+<th class="num">Market MAE</th>
+<th class="num"><code>p_DM</code> vs Market</th>
+<th>Additional Metrics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>2022–2026 scheduled (n=39)</code></td>
+<td class="num">41.8 / 41.7</td>
+<td class="num">45.0</td>
+<td class="num">65.3</td>
+<td class="num">0.0105</td>
+<td>3cAcc <code>71.8%</code>, &plusmn;25bp <code>59.0%</code> (grid)</td>
+</tr>
+<tr>
+<td><code>2023–2026 scheduled (n=31)</code></td>
+<td class="num">41.5 / 39.5</td>
+<td class="num">43.9</td>
+<td class="num">59.8</td>
+<td class="num">0.0219</td>
+<td><code>pDM_v4 = 0.0401</code>, <code>pBt_v4 = 0.0213</code></td>
+</tr>
+<tr>
+<td><code>2022–2026 all (n=43)</code></td>
+<td class="num">73.1 / 72.7</td>
+<td class="num">74.2</td>
+<td class="num">89.7</td>
+<td class="num">0.0458</td>
+<td>Brier <code>0.3184</code></td>
+</tr>
+<tr>
+<td><code>2018–2026 all (n=75)</code></td>
+<td class="num">49.8 / 48.7</td>
+<td class="num">50.4</td>
+<td class="num">62.6</td>
+<td class="num">0.0118 / 0.0125</td>
+<td>3cAcc <code>76.0%</code>, &plusmn;25bp <code>66.7%</code>, Brier <code>0.3839</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="negative-results">
+<h2>4. What Failed (Honest Negative Results)</h2>
+<ul>
+<li><strong>Pure macro Taylor rule with 45-day CPI lag:</strong> <code>51.0–52.2 bps</code> MAE on 2018–2026 scheduled &mdash; worse than always predicting <code>0 bps</code> (<code>46.8 bps</code>).</li>
+<li><strong>Adding global/extra macro (<code>v4_extra_macro</code>, <code>v4_all</code>):</strong> Brent, Henry Hub, Fed Funds, UST 2Y, MOEX <code>RUSFARCNY</code>, M2, and macro survey history degraded <code>T-1</code> scheduled MAE from <code>46.4</code> to <code>52.1–53.5 bps</code> &mdash; classic small-N (<code>N = 109</code>) dimensionality noise.</li>
+<li><strong>Two-stage residual stacking (<code>v4_residual</code>):</strong> MAE exploded to <code>69.4 bps</code> &mdash; subtracting an in-fold yield-curve fit from collinear macro predictors amplified variance.</li>
+<li><strong>Standalone clipping / scheduled-only training (<code>v4b_clip200</code>, <code>v4b_sched_only</code>, <code>v4b_sched_clip200</code>):</strong> <code>44.9–48.6 bps</code> standalone (rejected individually), though <code>v4b_sched_clip200</code> improved Brier (<code>0.3466</code>) and supplied the orthogonal diversity that lifted <code>v4b_cross_median</code> to <code>41.7 bps</code>.</li>
+<li><strong>TabPFN on 2-CPU budget:</strong> <code>tabpfn 10.4</code> required an account token; open <code>tabpfn 2.0.9</code> measured <code>7.43 s/fold</code> (8 features) and <code>46.8 s/fold</code> (73 features) on CPU, exceeding the pre-registered <code>4 s/fold</code> stop-rule; the <code>ExtraTrees + KernelRidge</code> small-N fallback scored <code>48.2 bps</code> (rejected).</li>
+<li><strong>The 20 December 2024 surprise pause (<code>0 bps</code> actual):</strong> MarketCurve priced <code>+199.6 bps</code>. <code>v4b_clip200</code> (<code>+93.0 bps</code>) and <code>v4b_cross_median</code> (<code>+111.9 bps</code>) cut the miss nearly in half (Enterprise Monitoring credit conditions had plunged to <code>-55.6</code>), yet <code>38.4%</code> SAAR weekly inflation and hawkish prior guidance (<code>+2</code>) still prevented calling <code>0</code>.</li>
+<li><strong>Zero tradable OFZ bond alpha (<code>-22.2%</code> net):</strong> An OFZ backtest using the rate forecast produced <code>-22.2%</code> net return after spreads, carry, and regime drawdowns &mdash; a sharp reminder that statistical forecast improvement over a yield curve does not imply tradable PnL.</li>
+</ul>
+</section>
+
+<section id="takeaway">
+<h2>5. Key Takeaway</h2>
+<p>On tiny macro datasets (<code>N &approx; 100</code>), <strong>data hygiene + zero-parameter robust aggregation</strong> (<code>median</code> across 3 genuinely different model families + domain grid snapping) beats heavy feature expansion, learned meta-models, and complex stacking &mdash; every single time.</p>
+</section>
+</main>
+
+<footer class="w">
+<a href="/">&larr; Back to naliev.com</a>
+<a href="https://github.com/JulyMarc">GitHub</a>
+<a href="mailto:hello@naliev.com">hello@naliev.com</a>
+</footer>
+</body>
+</html>
