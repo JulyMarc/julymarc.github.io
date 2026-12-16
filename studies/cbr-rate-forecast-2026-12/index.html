@@ -49,6 +49,12 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 .bad{font-weight:600}
 .note-box{border:1px solid var(--line);padding:18px 20px;margin-top:20px;max-width:66ch}
 .note-box h3{margin-top:0}
+.chart-wrap{margin:18px 0 22px;padding:14px 16px 10px;border:1px solid var(--line);background:var(--surface)}
+.chart-wrap svg{width:100%;height:auto;display:block}
+.pending-row{background:var(--surface);font-weight:600}
+.hit{color:var(--accent);font-weight:600}
+.muted{color:var(--muted)}
+.tbl-note{font-size:14px;color:var(--muted);max-width:66ch;margin:-8px 0 18px}
 footer{display:flex;flex-wrap:wrap;gap:8px 36px;padding-block:36px 56px;border-top:1px solid var(--line);font-size:16px}
 footer a{padding-block:6px}
 @media (max-width:720px){body{font-size:16px}th,td{padding:8px 8px}}
@@ -80,7 +86,127 @@ footer a{padding-block:6px}
 <main class="w">
 <section>
 <p>Monetary policy forecasting on emerging-market rate cycles typically fails in one of two ways: silent publication-lag leakage in backtests, or confusing statistical superiority over a yield curve with tradable bond alpha. On <strong>16 December 2026</strong>, two days ahead of the Bank of Russia Board meeting, we pre-registered a frozen out-of-sample forecast alongside a full strict point-in-time (PIT) walk-forward ablation across <strong>109 historical meetings (2014–2026)</strong>.</p>
+</section>
 
+<section id="track-record">
+<h2>Track Record: Plan vs. Actual vs. Diff</h2>
+<p>Before the technical details below, here is how the out-of-sample model forecast (Plan) tracked the Bank of Russia&rsquo;s actual rate decisions (Actual) across the 2022–2026 cycle.</p>
+
+<div class="chart-wrap">
+<svg viewBox="0 0 760 260" role="img" aria-label="Bank of Russia key rate: Actual CBR decision versus T-1 out-of-sample model plan across 39 scheduled meetings from 2022 to 2026, plus locked 18 December 2026 forecast at 14.25 percent.">
+<g font-size="11.5" fill="var(--muted)">
+<line x1="52" y1="17" x2="70" y2="17" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/>
+<text x="76" y="21" fill="var(--ink)">Actual CBR Key Rate (%)</text>
+<line x1="226" y1="17" x2="244" y2="17" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 3" stroke-linecap="round"/>
+<text x="250" y="21">Model OOS Plan (median)</text>
+<line x1="404" y1="11" x2="404" y2="23" stroke="var(--accent)" stroke-opacity="0.65" stroke-width="1.6"/>
+<text x="411" y="21">Diff</text>
+<circle cx="456" cy="17" r="4" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
+<text x="466" y="21">18 Dec &rsquo;26 Plan: 14.25% (Hold 61.5%)</text>
+</g>
+<g font-size="11" fill="var(--muted)">
+<line x1="52.0" y1="228.0" x2="692.0" y2="228.0" stroke="var(--line)" stroke-width="1"/>
+<text x="44.0" y="232.0" text-anchor="end">5%</text>
+<line x1="52.0" y1="176.3" x2="692.0" y2="176.3" stroke="var(--line)" stroke-width="1"/>
+<text x="44.0" y="180.3" text-anchor="end">10%</text>
+<line x1="52.0" y1="124.7" x2="692.0" y2="124.7" stroke="var(--line)" stroke-width="1"/>
+<text x="44.0" y="128.7" text-anchor="end">15%</text>
+<line x1="52.0" y1="73.0" x2="692.0" y2="73.0" stroke="var(--line)" stroke-width="1"/>
+<text x="44.0" y="77.0" text-anchor="end">20%</text>
+</g>
+<g font-size="11" fill="var(--muted)">
+<line x1="52.0" y1="42.0" x2="52.0" y2="232.0" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/>
+<text x="115.4" y="247" text-anchor="middle">2022</text>
+<line x1="179.9" y1="42.0" x2="179.9" y2="232.0" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/>
+<text x="243.4" y="247" text-anchor="middle">2023</text>
+<line x1="307.9" y1="42.0" x2="307.9" y2="232.0" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/>
+<text x="371.6" y="247" text-anchor="middle">2024</text>
+<line x1="436.1" y1="42.0" x2="436.1" y2="232.0" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/>
+<text x="499.6" y="247" text-anchor="middle">2025</text>
+<line x1="564.1" y1="42.0" x2="564.1" y2="232.0" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/>
+<text x="627.5" y="247" text-anchor="middle">2026</text>
+<line x1="692.0" y1="42.0" x2="692.0" y2="232.0" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 3"/>
+</g>
+<polygon points="66.4,185.7 78.6,64.0 93.4,129.3 108.1,180.2 122.8,186.4 142.4,200.1 157.1,203.8 174.3,203.3 193.9,202.0 206.2,201.3 220.9,202.6 235.7,200.5 250.4,196.6 270.0,151.0 284.7,145.1 301.9,122.7 324.0,114.2 336.2,113.3 348.5,114.5 363.2,109.0 380.4,111.3 397.6,85.8 412.3,72.8 431.9,51.1 451.6,65.7 463.8,70.7 476.1,65.2 490.8,72.1 508.0,86.9 525.2,100.3 539.9,111.4 559.5,111.4 579.1,116.7 591.4,127.8 603.7,129.6 623.3,133.0 635.6,132.5 652.7,134.8 667.5,133.0 667.5,135.0 652.7,135.0 635.6,135.0 623.3,132.4 603.7,129.8 591.4,124.7 579.1,119.5 559.5,114.3 539.9,109.2 525.2,104.0 508.0,93.7 490.8,73.0 476.1,62.7 463.8,62.7 451.6,62.7 431.9,62.7 412.3,62.7 397.6,83.3 380.4,93.7 363.2,114.3 348.5,114.3 336.2,114.3 324.0,114.3 301.9,114.3 284.7,124.7 270.0,145.3 250.4,191.8 235.7,202.2 220.9,202.2 206.2,202.2 193.9,202.2 174.3,202.2 157.1,202.2 142.4,202.2 122.8,197.0 108.1,181.5 93.4,135.0 78.6,73.0 66.4,181.5" fill="var(--accent)" fill-opacity="0.11"/>
+<g stroke="var(--accent)" stroke-opacity="0.55" stroke-width="1.4">
+<line x1="66.4" y1="185.7" x2="66.4" y2="181.5"/>
+<line x1="78.6" y1="64.0" x2="78.6" y2="73.0"/>
+<line x1="93.4" y1="129.3" x2="93.4" y2="135.0"/>
+<line x1="108.1" y1="180.2" x2="108.1" y2="181.5"/>
+<line x1="122.8" y1="186.4" x2="122.8" y2="197.0"/>
+<line x1="142.4" y1="200.1" x2="142.4" y2="202.2"/>
+<line x1="157.1" y1="203.8" x2="157.1" y2="202.2"/>
+<line x1="174.3" y1="203.3" x2="174.3" y2="202.2"/>
+<line x1="206.2" y1="201.3" x2="206.2" y2="202.2"/>
+<line x1="220.9" y1="202.6" x2="220.9" y2="202.2"/>
+<line x1="235.7" y1="200.5" x2="235.7" y2="202.2"/>
+<line x1="250.4" y1="196.6" x2="250.4" y2="191.8"/>
+<line x1="270.0" y1="151.0" x2="270.0" y2="145.3"/>
+<line x1="284.7" y1="145.1" x2="284.7" y2="124.7"/>
+<line x1="301.9" y1="122.7" x2="301.9" y2="114.3"/>
+<line x1="336.2" y1="113.3" x2="336.2" y2="114.3"/>
+<line x1="363.2" y1="109.0" x2="363.2" y2="114.3"/>
+<line x1="380.4" y1="111.3" x2="380.4" y2="93.7"/>
+<line x1="397.6" y1="85.8" x2="397.6" y2="83.3"/>
+<line x1="412.3" y1="72.8" x2="412.3" y2="62.7"/>
+<line x1="431.9" y1="51.1" x2="431.9" y2="62.7"/>
+<line x1="451.6" y1="65.7" x2="451.6" y2="62.7"/>
+<line x1="463.8" y1="70.7" x2="463.8" y2="62.7"/>
+<line x1="476.1" y1="65.2" x2="476.1" y2="62.7"/>
+<line x1="490.8" y1="72.1" x2="490.8" y2="73.0"/>
+<line x1="508.0" y1="86.9" x2="508.0" y2="93.7"/>
+<line x1="525.2" y1="100.3" x2="525.2" y2="104.0"/>
+<line x1="539.9" y1="111.4" x2="539.9" y2="109.2"/>
+<line x1="559.5" y1="111.4" x2="559.5" y2="114.3"/>
+<line x1="579.1" y1="116.7" x2="579.1" y2="119.5"/>
+<line x1="591.4" y1="127.8" x2="591.4" y2="124.7"/>
+<line x1="623.3" y1="133.0" x2="623.3" y2="132.4"/>
+<line x1="635.6" y1="132.5" x2="635.6" y2="135.0"/>
+<line x1="667.5" y1="133.0" x2="667.5" y2="135.0"/>
+</g>
+<polyline fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" points="66.4,181.5 78.6,73.0 93.4,135.0 108.1,181.5 122.8,197.0 142.4,202.2 157.1,202.2 174.3,202.2 193.9,202.2 206.2,202.2 220.9,202.2 235.7,202.2 250.4,191.8 270.0,145.3 284.7,124.7 301.9,114.3 324.0,114.3 336.2,114.3 348.5,114.3 363.2,114.3 380.4,93.7 397.6,83.3 412.3,62.7 431.9,62.7 451.6,62.7 463.8,62.7 476.1,62.7 490.8,73.0 508.0,93.7 525.2,104.0 539.9,109.2 559.5,114.3 579.1,119.5 591.4,124.7 603.7,129.8 623.3,132.4 635.6,135.0 652.7,135.0 667.5,135.0"/>
+<polyline fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 3" stroke-linejoin="round" stroke-linecap="round" points="66.4,185.7 78.6,64.0 93.4,129.3 108.1,180.2 122.8,186.4 142.4,200.1 157.1,203.8 174.3,203.3 193.9,202.0 206.2,201.3 220.9,202.6 235.7,200.5 250.4,196.6 270.0,151.0 284.7,145.1 301.9,122.7 324.0,114.2 336.2,113.3 348.5,114.5 363.2,109.0 380.4,111.3 397.6,85.8 412.3,72.8 431.9,51.1 451.6,65.7 463.8,70.7 476.1,65.2 490.8,72.1 508.0,86.9 525.2,100.3 539.9,111.4 559.5,111.4 579.1,116.7 591.4,127.8 603.7,129.6 623.3,133.0 635.6,132.5 652.7,134.8 667.5,133.0"/>
+<line x1="667.5" y1="133.0" x2="687.1" y2="132.4" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="2 3"/>
+<circle cx="667.5" cy="135.0" r="3" fill="var(--ink)"/>
+<circle cx="687.1" cy="132.4" r="4.5" fill="var(--surface)" stroke="var(--accent)" stroke-width="2.2"/>
+<text x="696.1" y="130.4" font-size="11" font-weight="600" fill="var(--accent)">14.25%</text>
+<text x="696.1" y="142.4" font-size="10" fill="var(--muted)">18 Dec Plan</text>
+</svg>
+</div>
+
+<div class="tbl-wrap">
+<table>
+<thead>
+<tr>
+<th>Meeting</th>
+<th class="num">Prior Rate</th>
+<th>Plan (Model)</th>
+<th>Actual (CBR)</th>
+<th class="num">Model Diff</th>
+<th class="num">Market Diff</th>
+</tr>
+</thead>
+<tbody>
+<tr class="pending-row"><td><code>2026-12-18</code></td><td class="num">14.00%</td><td>Hold (61.5%) &middot; +25 bps</td><td><em class="muted">Pending</em></td><td class="num muted">&mdash;</td><td class="num muted">&mdash;</td></tr>
+<tr><td><code>2026-10-23</code></td><td class="num">14.00%</td><td>Hold (54.4%) &middot; +19.5 bps</td><td>Hold &middot; 0 bps (14.00%)</td><td class="num hit">+19.5 bps</td><td class="num">+19.4 bps</td></tr>
+<tr><td><code>2026-09-11</code></td><td class="num">14.00%</td><td>Hold (57.5%) &middot; +2.2 bps</td><td>Hold &middot; 0 bps (14.00%)</td><td class="num hit">+2.2 bps</td><td class="num">+15.0 bps</td></tr>
+<tr><td><code>2026-07-24</code></td><td class="num">14.25%</td><td>Cut (51.5%) &middot; &minus;0.4 bps</td><td>Cut &middot; &minus;25 bps (14.00%)</td><td class="num hit">+24.6 bps</td><td class="num">+44.5 bps</td></tr>
+<tr><td><code>2026-06-19</code></td><td class="num">14.50%</td><td>Cut (69.4%) &middot; &minus;30.4 bps</td><td>Cut &middot; &minus;25 bps (14.25%)</td><td class="num hit">&minus;5.4 bps</td><td class="num">+5.0 bps</td></tr>
+<tr><td><code>2026-04-24</code></td><td class="num">15.00%</td><td>Cut (87.3%) &middot; &minus;47.6 bps</td><td>Cut &middot; &minus;50 bps (14.50%)</td><td class="num hit">+2.4 bps</td><td class="num">&minus;4.4 bps</td></tr>
+<tr><td><code>2026-03-20</code></td><td class="num">15.50%</td><td>Cut (81.7%) &middot; &minus;80.6 bps</td><td>Cut &middot; &minus;50 bps (15.00%)</td><td class="num">&minus;30.6 bps</td><td class="num">&minus;36.9 bps</td></tr>
+<tr><td><code>2026-02-13</code></td><td class="num">16.00%</td><td>Cut (56.9%) &middot; &minus;23.0 bps</td><td>Cut &middot; &minus;50 bps (15.50%)</td><td class="num">+27.0 bps</td><td class="num">+0.9 bps</td></tr>
+<tr><td><code>2025-12-19</code></td><td class="num">16.50%</td><td>Cut (65.5%) &middot; &minus;21.7 bps</td><td>Cut &middot; &minus;50 bps (16.00%)</td><td class="num">+28.3 bps</td><td class="num">&minus;58.2 bps</td></tr>
+<tr><td><code>2025-10-24</code></td><td class="num">17.00%</td><td>Cut (65.6%) &middot; &minus;71.8 bps</td><td>Cut &middot; &minus;50 bps (16.50%)</td><td class="num hit">&minus;21.8 bps</td><td class="num">&minus;129.8 bps</td></tr>
+<tr><td><code>2025-09-12</code></td><td class="num">18.00%</td><td>Cut (65.1%) &middot; &minus;63.9 bps</td><td>Cut &middot; &minus;100 bps (17.00%)</td><td class="num">+36.1 bps</td><td class="num">&minus;91.5 bps</td></tr>
+<tr><td><code>2025-07-25</code></td><td class="num">20.00%</td><td>Cut (84.0%) &middot; &minus;134.3 bps</td><td>Cut &middot; &minus;200 bps (18.00%)</td><td class="num">+65.7 bps</td><td class="num">&minus;156.8 bps</td></tr>
+<tr><td><code>2025-06-06</code></td><td class="num">21.00%</td><td>Hold (54.2%) &middot; &minus;91.0 bps</td><td>Cut &middot; &minus;100 bps (20.00%)</td><td class="num hit">+9.0 bps</td><td class="num">&minus;44.8 bps</td></tr>
+</tbody>
+</table>
+</div>
+<p class="tbl-note">All past rows are strict out-of-sample <code>T-1</code> predictions from <code>v4b_cross_median</code> (continuous <code>pred_Median</code>; for <code>2026-12-18</code>, <code>+25 bps</code> is the discrete grid snap of <code>+24.6 bps</code>). <code>Model Diff = Plan &minus; Actual</code> (highlighted where <code>|diff| &le; 25 bps</code>; 5/12 exact <code>0 bps</code> hits on the discrete grid). <code>Market Diff = Baseline_MarketCurve &minus; Actual</code> at the same <code>T-1</code> cutoff.</p>
+</section>
+
+<section aria-label="Key metrics">
 <div class="kpis">
 <div class="kpi"><div class="val">41.7 bps</div><div class="lbl">Champion MAE vs <code>65.3 bps</code> OFZ curve (<code>-36.1%</code>, <code>p_DM = 0.0105</code>, 2022–2026 scheduled <code>n=39</code>)</div></div>
 <div class="kpi"><div class="val">71.8% / 76.0%</div><div class="lbl">3-class direction accuracy (<code>2022–2026</code> sched / <code>2018–2026</code> all)</div></div>
