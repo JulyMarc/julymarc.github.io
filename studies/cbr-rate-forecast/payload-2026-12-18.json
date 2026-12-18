@@ -1,0 +1,53 @@
+{
+  "champion_model": "v4b_cross_median",
+  "forecast": {
+    "class_probabilities": {
+      "cut": 0.125,
+      "hike": 0.261,
+      "hold": 0.615
+    },
+    "constituents": [
+      {
+        "delta_bps": 27.9,
+        "hold_prob": 0.589,
+        "name": "v4_credit_infom"
+      },
+      {
+        "delta_bps": 17.6,
+        "hold_prob": 0.624,
+        "name": "v4b_sched_clip200"
+      },
+      {
+        "delta_bps": 24.6,
+        "hold_prob": 0.631,
+        "name": "v4_ordinal_discrete"
+      }
+    ],
+    "discrete_grid_bps": 25.0,
+    "regression_mean_bps": 23.3,
+    "regression_median_bps": 24.6
+  },
+  "meeting": {
+    "current_key_rate_pct": 14.0,
+    "date": "2026-12-18",
+    "pit_cutoff": "2026-12-14"
+  },
+  "pit_inputs_as_of_2026_12_14": {
+    "business_climate_sa": -6.7,
+    "corp_credit_mom_pct": 2.2,
+    "corp_credit_yoy_pct": 12.7,
+    "cpi_4w_annualized_pct": 27.9,
+    "credit_conditions_sa": -12.2,
+    "credit_tightening_3m_sa": -5.2,
+    "infom_1y_expectations_pct": 13.5,
+    "ofz_1y_spread_pp": 0.39,
+    "prior_cbr_guidance": 0,
+    "retail_credit_yoy_pct": 5.2
+  },
+  "pre_registration": {
+    "committed_date": "2026-12-16",
+    "github_pages_commit": "9a0ff22d4dba738a1abbfe128b2fcab1dae0f996",
+    "github_pages_url": "https://github.com/JulyMarc/julymarc.github.io/commit/9a0ff22d4dba738a1abbfe128b2fcab1dae0f996"
+  },
+  "schema_version": 1
+}
