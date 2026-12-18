@@ -51,7 +51,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 .note-box h3{margin-top:0}
 .chart-wrap{margin:18px 0 22px;padding:14px 16px 10px;border:1px solid var(--line);background:var(--surface)}
 .chart-wrap svg{width:100%;height:auto;display:block}
-.pending-row{background:var(--surface);font-weight:600}
+.live-row td{box-shadow:inset 2px 0 0 var(--accent)}.live-row td:first-child{padding-left:14px}.live-chip{display:inline-block;margin-left:8px;padding:1px 7px;border:1px solid var(--accent);color:var(--accent);border-radius:999px;font-size:11px;letter-spacing:.02em;vertical-align:1px;text-transform:uppercase;font-weight:600}.tbl-note .live-chip{margin:0 4px 0 0;vertical-align:0}
 .hit{color:var(--accent);font-weight:600}
 .muted{color:var(--muted)}
 .tbl-note{font-size:14px;color:var(--muted);max-width:66ch;margin:-8px 0 18px}
@@ -175,7 +175,7 @@ footer a{padding-block:6px}
 </tr>
 </thead>
 <tbody>
-<tr><td><code>2026-12-18</code></td><td class="num">14.00%</td><td>Hold &middot; 0 bps (14.00%) &middot; p 61.5%</td><td>Hold &middot; 0 bps (14.00%)</td><td class="num hit">0 bps</td><td class="num">&mdash;</td></tr>
+<tr class="live-row"><td><code>2026-12-18</code><span class="live-chip" title="First pre-registered live forecast">Live</span></td><td class="num">14.00%</td><td>Hold &middot; 0 bps (14.00%) &middot; p 61.5%</td><td>Hold &middot; 0 bps (14.00%)</td><td class="num hit">0 bps</td><td class="num">&mdash;</td></tr>
 <tr><td><code>2026-10-23</code></td><td class="num">14.00%</td><td>Hold &middot; 0 bps (14.00%) &middot; p 54.4%</td><td>Hold &middot; 0 bps (14.00%)</td><td class="num hit">0 bps</td><td class="num">+19.4 bps</td></tr>
 <tr><td><code>2026-09-11</code></td><td class="num">14.00%</td><td>Hold &middot; 0 bps (14.00%) &middot; p 57.5%</td><td>Hold &middot; 0 bps (14.00%)</td><td class="num hit">0 bps</td><td class="num">+15.0 bps</td></tr>
 <tr><td><code>2026-07-24</code></td><td class="num">14.25%</td><td>Cut &middot; &minus;25 bps (14.00%) &middot; p 51.5%</td><td>Cut &middot; &minus;25 bps (14.00%)</td><td class="num hit">0 bps</td><td class="num">+44.5 bps</td></tr>
@@ -192,6 +192,7 @@ footer a{padding-block:6px}
 </table>
 </div>
 <p class="tbl-note"><b>Plan</b> is the model&rsquo;s decision call: the most likely of Cut / Hold / Hike from the 3-class probabilities (<code>p</code> is that probability); Hold means the rate is unchanged; for a cut or hike the size is the regression median snapped to the CBR rate grid (<code>pred_Median_Grid</code>), at least 25 bps. All rows are strict out-of-sample <code>T-1</code> predictions from <code>v4b_cross_median</code>. On the 39 scheduled meetings of 2022&ndash;2026 the call has MAE 41.7 bps, 17/39 exact hits and the right direction in 31/39. <code>Model Diff = Plan &minus; Actual</code> (highlighted where <code>|diff| &le; 25 bps</code>; 6/12 exact hits in this table). <code>Market Diff = Baseline_MarketCurve &minus; Actual</code> at the same <code>T-1</code> cutoff. The locked payload of 16 December 2026 is unchanged; until 17 December this chart plotted the continuous regression median instead of the decision call, which showed +25 bps (14.25%) for 18 December although the locked call is Hold.</p>
+<p class="tbl-note"><span class="live-chip">Live</span> Rows from <strong>2026-12-18</strong> onwards are pre-registered live forecasts committed before the meeting. Earlier rows are out-of-sample walk-forward backtests on meetings the model never trained on; the pre-registration trail is in <a href="payload-2026-12-18.json">payload&hellip;json</a> and the rolling <a href="decisions.json">decisions.json</a>.</p>
 </section>
 
 <section aria-label="Key metrics">
