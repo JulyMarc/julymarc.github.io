@@ -88,7 +88,7 @@ function act(aid) {
   <h2>Editions</h2>
   <div class="eds">${A.eds.map(e => `<div class="ed ${ed && ed.n === e.n ? 'cur' : ''}"><b>${fmt(e.f)}</b><div>${esc(e.ref)}${e.s ? `<div class="mute">${esc(e.s)}</div>` : ''}${ed && ed.n === e.n ? `<div class="mute">In force on ${fmt(asof())}</div>` : ''}${have.has(e.n) ? '<div class="mute">Text of this edition loaded</div>' : ''}</div></div>`).join('')}</div>
   <h2>Articles</h2>
-  <div class="alist">${A.order.map(k => `<a href="#art--${esc(aid)}--${esc(k)}"><b>${esc(k)}</b><span>${esc(artTitle(A.arts[k]))}${A.arts[k].note && A.arts[k].note.startsWith('Deleted') ? ' <em class="dc" style="color:var(--mute)">deleted</em>' : ''}${(() => { const n = decList(aid, k).length; return n ? ` <em class="dc">${n} decision${n > 1 ? 's' : ''}</em>` : ''; })()}</span></a>`).join('')}</div>`;
+  <div class="alist act-alist">${A.order.map(k => `<a href="#art--${esc(aid)}--${esc(k)}"><b>${esc(k)}</b><span>${esc(artTitle(A.arts[k]))}${A.arts[k].note && A.arts[k].note.startsWith('Deleted') ? ' <em class="dc" style="color:var(--mute)">deleted</em>' : ''}${(() => { const n = decList(aid, k).length; return n ? ` <em class="dc">${n} decision${n > 1 ? 's' : ''}</em>` : ''; })()}</span></a>`).join('')}</div>`;
 }
 
 function tok(s) { return String(s || '').split(/(\s+)/).filter(x => x !== ''); }
