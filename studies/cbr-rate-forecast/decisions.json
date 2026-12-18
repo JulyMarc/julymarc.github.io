@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "source": "https://www.cbr.ru/eng/press/keypr/",
+  "updated": "2026-12-18",
+  "decisions": [
+    {
+      "date": "2026-12-18",
+      "headline": "Bank of Russia keeps the key rate at 14.00%.",
+      "new_rate_pct": 14.0,
+      "prev_rate_pct": 14.0,
+      "delta_pp": 0.0,
+      "direction": "hold"
+    },
+    {
+      "date": "2026-12-18",
+      "headline": "Bank of Russia keeps the key rate at 14.00% p.a.",
+      "new_rate_pct": 14.0,
+      "prev_rate_pct": 14.0,
+      "delta_pp": 0.0,
+      "direction": "hold"
+    }
+  ]
+}
