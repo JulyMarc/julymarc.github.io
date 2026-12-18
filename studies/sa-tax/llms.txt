@@ -1,10 +1,10 @@
 # Saudi tax reference
 
 Article-by-article Arabic text with English translations of Saudi tax legislation,
-amendment history, and the General Secretariat of Tax Committees (GSTC) decisions
+amendment history and the General Secretariat of Tax Committees (GSTC) decisions
 that rely on each article. Independent reader. Sources: ZATCA, Bureau of Experts,
-Umm Al-Qura, GSTC. Translations marked 'this site' are AI-assisted and not reviewed by
-a lawyer.
+Umm Al-Qura, GSTC. Translations marked 'this site' are AI-assisted and not reviewed
+by a lawyer.
 
 ## Pages
 
