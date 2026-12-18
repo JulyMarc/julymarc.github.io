@@ -186,3 +186,5 @@ del.cf, ins.cf{opacity:1}
   .endnote{grid-template-columns:1fr;gap:0}
   .endnote dt{margin-top:10px}
 }
+
+.enl{margin-left:6px;text-transform:none;letter-spacing:0;font-weight:500;color:var(--mute)}
